@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Tenuta Valverde – Azienda Agricola</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green-dark:#1a3a1f;--green:#2d6a35;--green-light:#4a9455;--green-pale:#e8f5e9;
+  --earth:#8B5E3C;--earth-light:#c49a6c;--cream:#faf6ee;--cream-2:#f2ebe0;
+  --text:#1a2e1c;--text-mid:#4a6350;--text-muted:#7a9480;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Lato',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.2rem 4rem;background:rgba(250,246,238,.95);backdrop-filter:blur(16px);border-bottom:1px solid rgba(45,106,53,.1)}
+.logo{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--green-dark);text-decoration:none}
+.logo span{color:var(--earth);font-style:italic}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{text-decoration:none;color:var(--text-mid);font-size:.85rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;transition:color .25s}
+.nav-links a:hover{color:var(--green)}
+.btn-green{padding:.6rem 1.5rem;background:var(--green);color:#fff;border-radius:4px;font-size:.82rem;font-weight:700;text-decoration:none;transition:all .3s}
+.btn-green:hover{background:var(--green-dark);transform:translateY(-1px)}
+
+/* HERO */
+.hero{position:relative;height:100vh;display:flex;align-items:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1800&q=80');background-size:cover;background-position:center;filter:brightness(.55)}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(26,58,31,.85) 40%,transparent)}
+.hero-content{position:relative;padding:0 4rem;max-width:680px}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:.6rem;color:var(--earth-light);font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-bottom:1.4rem;opacity:0;animation:fadeUp .8s .2s forwards}
+.hero-eyebrow::before{content:'';width:32px;height:1px;background:var(--earth-light)}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,5.5vw,5.2rem);line-height:1.08;color:#fff;font-weight:400;opacity:0;animation:fadeUp .9s .35s forwards}
+.hero h1 em{font-style:italic;color:#b8e0aa}
+.hero-sub{font-size:1.05rem;color:rgba(255,255,255,.75);line-height:1.75;margin-top:1.4rem;max-width:480px;opacity:0;animation:fadeUp .9s .5s forwards}
+.hero-actions{display:flex;gap:1rem;margin-top:2.2rem;flex-wrap:wrap;opacity:0;animation:fadeUp .9s .65s forwards}
+.btn-primary{padding:.9rem 2.2rem;background:var(--earth);color:#fff;border-radius:4px;font-size:.88rem;font-weight:700;text-decoration:none;transition:all .3s}
+.btn-primary:hover{background:var(--earth-light);transform:translateY(-2px);box-shadow:0 8px 24px rgba(139,94,60,.4)}
+.btn-ghost{padding:.9rem 2.2rem;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:4px;font-size:.88rem;font-weight:700;text-decoration:none;transition:all .3s}
+.btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.1)}
+.hero-scroll{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;opacity:0;animation:fadeIn 1s 1.2s forwards}
+.hero-scroll span{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.scroll-line{width:1px;height:48px;background:linear-gradient(to bottom,rgba(255,255,255,.5),transparent);animation:scrollAnim 2s 1.5s infinite}
+@keyframes scrollAnim{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* SEASON STRIP */
+.seasons{display:grid;grid-template-columns:repeat(4,1fr);background:var(--green-dark)}
+.season{padding:1.8rem;text-align:center;border-right:1px solid rgba(255,255,255,.08);transition:background .3s;cursor:default}
+.season:last-child{border-right:none}
+.season:hover{background:rgba(255,255,255,.06)}
+.season-icon{font-size:1.8rem;margin-bottom:.5rem}
+.season-name{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:.3rem}
+.season-prod{font-family:'Playfair Display',serif;font-size:1rem;color:rgba(255,255,255,.85);font-style:italic}
+
+/* SECTIONS */
+section{padding:6rem 4rem}
+.section-tag{font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--earth);display:block;margin-bottom:.8rem}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,3rem);line-height:1.18;color:var(--green-dark)}
+.section-title em{font-style:italic;color:var(--green)}
+
+/* ABOUT */
+.about{background:var(--cream-2)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;margin-top:3.5rem}
+.about-imgs{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.about-imgs img{width:100%;border-radius:6px;object-fit:cover}
+.about-imgs img:first-child{grid-row:span 2;height:100%}
+.about-imgs img:nth-child(2){height:160px}
+.about-imgs img:nth-child(3){height:160px}
+.about-text p{color:var(--text-mid);line-height:1.85;font-size:.95rem;margin-top:1.2rem}
+.values{display:flex;flex-direction:column;gap:.7rem;margin-top:2rem}
+.value{display:flex;align-items:center;gap:.8rem;padding:.9rem 1.1rem;background:var(--cream);border-radius:6px;border-left:3px solid var(--green-light)}
+.value-icon{font-size:1.2rem}
+.value-text{font-size:.86rem;color:var(--text-mid);font-weight:600}
+
+/* PRODUCTS */
+.products{background:var(--cream)}
+.products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+.product-card{background:#fff;border-radius:8px;overflow:hidden;border:1px solid rgba(45,106,53,.1);transition:all .35s;cursor:default}
+.product-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(26,58,31,.12)}
+.product-card img{width:100%;height:220px;object-fit:cover;transition:transform .5s}
+.product-card:hover img{transform:scale(1.05)}
+.product-info{padding:1.5rem}
+.product-season{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--earth);font-weight:700;margin-bottom:.4rem}
+.product-name{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--green-dark);margin-bottom:.5rem}
+.product-desc{font-size:.83rem;color:var(--text-muted);line-height:1.65}
+.product-tag{display:inline-block;margin-top:.8rem;padding:.3rem .8rem;background:var(--green-pale);color:var(--green);font-size:.72rem;font-weight:700;border-radius:50px}
+
+/* GALLERY */
+.gallery{background:var(--green-dark);padding:4rem}
+.gallery-title{font-family:'Playfair Display',serif;font-size:2rem;color:#fff;text-align:center;margin-bottom:2.5rem;font-style:italic}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:220px 220px;gap:1rem}
+.gallery-grid img{width:100%;height:100%;object-fit:cover;border-radius:6px;transition:opacity .3s}
+.gallery-grid img:hover{opacity:.85}
+.gallery-grid img:first-child{grid-column:span 2;grid-row:span 2}
+
+/* SHOP CTA */
+.shop-cta{background:var(--earth);padding:5rem 4rem;display:grid;grid-template-columns:1fr auto;align-items:center;gap:3rem}
+.shop-cta h2{font-family:'Playfair Display',serif;font-size:2.6rem;color:#fff;line-height:1.2}
+.shop-cta p{color:rgba(255,255,255,.75);margin-top:.8rem;font-size:.95rem;line-height:1.65}
+.btn-cream{padding:1rem 2.5rem;background:var(--cream);color:var(--earth);border-radius:4px;font-size:.9rem;font-weight:700;text-decoration:none;transition:all .3s;white-space:nowrap}
+.btn-cream:hover{background:#fff;transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,0,0,.2)}
+
+/* CONTACT */
+.contact{background:var(--cream-2)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-top:3rem}
+.contact-info h3{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--green-dark);margin-bottom:1.5rem}
+.contact-item{display:flex;gap:.8rem;margin-bottom:1.3rem}
+.ci-icon{font-size:1.1rem;margin-top:.1rem}
+.ci-text strong{display:block;font-size:.86rem;color:var(--green-dark);margin-bottom:.2rem}
+.ci-text p{font-size:.83rem;color:var(--text-muted);line-height:1.55}
+.cf input,.cf select,.cf textarea{width:100%;padding:.8rem 1rem;border:1.5px solid rgba(45,106,53,.15);border-radius:6px;background:#fff;font-family:'Lato',sans-serif;font-size:.88rem;color:var(--text);outline:none;transition:border-color .25s;margin-bottom:.9rem;resize:vertical}
+.cf input:focus,.cf select:focus,.cf textarea:focus{border-color:var(--green)}
+.cf textarea{min-height:110px}
+.cf label{display:block;font-size:.74rem;font-weight:700;color:var(--text-mid);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.4rem}
+
+footer{background:var(--green-dark);padding:3rem 4rem 2rem;color:rgba(255,255,255,.6)}
+.footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:3rem;margin-bottom:2rem}
+.footer-logo{font-family:'Playfair Display',serif;font-size:1.3rem;color:#fff;margin-bottom:.8rem}
+.footer-top p{font-size:.82rem;line-height:1.7;max-width:260px}
+.footer-col h4{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--green-light);margin-bottom:1rem}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.55rem}
+.footer-col ul a{text-decoration:none;color:rgba(255,255,255,.5);font-size:.82rem;transition:color .25s}
+.footer-col ul a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:1.5rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.footer-bottom p{font-size:.78rem;opacity:.4}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .75s,transform .75s}
+.reveal.visible{opacity:1;transform:none}
+.d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem}.nav-links{display:none}
+  section{padding:4rem 1.5rem}.hero-content{padding:0 1.5rem}
+  .about-grid,.contact-grid,.shop-cta{grid-template-columns:1fr}
+  .products-grid{grid-template-columns:1fr 1fr}.gallery-grid{grid-template-columns:1fr 1fr}
+  .footer-top{grid-template-columns:1fr}.seasons{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="#" class="logo">Tenuta <span>Valverde</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">La Tenuta</a></li><li><a href="#products">Prodotti</a></li>
+    <li><a href="#gallery">Galleria</a></li><li><a href="#contact">Contatti</a></li>
+  </ul>
+  <a href="#contact" class="btn-green">Ordina Online</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-bg"></div><div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Agricoltura sostenibile dal 1952</div>
+    <h1>Dalla terra,<br>il sapore <em>autentico</em></h1>
+    <p class="hero-sub">Prodotti biologici coltivati con rispetto per la natura e la tradizione. Olio, vino, cereali e verdure di stagione direttamente dalla nostra tenuta in Toscana.</p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-primary">Scopri i Prodotti</a>
+      <a href="#about" class="btn-ghost">La Nostra Storia</a>
+    </div>
+  </div>
+  <div class="hero-scroll"><div class="scroll-line"></div><span>Scroll</span></div>
+</div>
+
+<div class="seasons">
+  <div class="season"><div class="season-icon">🌱</div><div class="season-name">Primavera</div><div class="season-prod">Asparagi & Erbe</div></div>
+  <div class="season"><div class="season-icon">☀️</div><div class="season-name">Estate</div><div class="season-prod">Pomodori & Frutta</div></div>
+  <div class="season"><div class="season-icon">🍂</div><div class="season-name">Autunno</div><div class="season-prod">Vino & Olio EVO</div></div>
+  <div class="season"><div class="season-icon">❄️</div><div class="season-name">Inverno</div><div class="season-prod">Legumi & Cereali</div></div>
+</div>
+
+<section class="about" id="about">
+  <span class="section-tag reveal">Chi siamo</span>
+  <div class="about-grid">
+    <div class="about-imgs reveal">
+      <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=600&q=80" alt="">
+      <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=400&q=80" alt="">
+      <img src="https://images.unsplash.com/photo-1500076656116-558758c991c1?w=400&q=80" alt="">
+    </div>
+    <div>
+      <h2 class="section-title reveal">Tre generazioni di <em>passione</em> per la terra</h2>
+      <p class="reveal">La Tenuta Valverde nasce nel 1952 grazie al nonno Giovanni, che trasformò 80 ettari di collina toscana in un'azienda agricola modello. Oggi la terza generazione porta avanti la tradizione integrando pratiche biologiche certificate e innovazione sostenibile.</p>
+      <p class="reveal">Ogni prodotto porta con sé il rispetto per la stagionalità, l'amore per la terra e il sapere tramandato di generazione in generazione.</p>
+      <div class="values reveal">
+        <div class="value"><span class="value-icon">🌿</span><span class="value-text">Certificazione biologica EU dal 2005</span></div>
+        <div class="value"><span class="value-icon">💧</span><span class="value-text">Irrigazione a risparmio idrico</span></div>
+        <div class="value"><span class="value-icon">🐝</span><span class="value-text">Biodiversità e apicoltura integrata</span></div>
+        <div class="value"><span class="value-icon">♻️</span><span class="value-text">Carbon neutral entro il 2026</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="products" id="products">
+  <span class="section-tag reveal">I nostri prodotti</span>
+  <h2 class="section-title reveal">Dalla terra alla <em>tavola</em></h2>
+  <div class="products-grid">
+    <div class="product-card reveal">
+      <img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600&q=80" alt="">
+      <div class="product-info"><div class="product-season">Raccolta Autunnale</div><div class="product-name">Olio EVO Toscano</div><p class="product-desc">Monocultivar Frantoio, spremitura a freddo entro 12 ore dalla raccolta. Acidità &lt;0,2%. DOP certificato.</p><span class="product-tag">🏆 Premiato 2024</span></div>
+    </div>
+    <div class="product-card reveal d1">
+      <img src="https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?w=600&q=80" alt="">
+      <div class="product-info"><div class="product-season">Vendemmia Settembre</div><div class="product-name">Chianti Classico DOCG</div><p class="product-desc">Sangiovese 90%, affinato 18 mesi in botti di rovere. Struttura elegante, finale persistente.</p><span class="product-tag">🍷 DOCG</span></div>
+    </div>
+    <div class="product-card reveal d2">
+      <img src="https://images.unsplash.com/photo-1595855759920-86582396756a?w=600&q=80" alt="">
+      <div class="product-info"><div class="product-season">Estate & Autunno</div><div class="product-name">Verdure Bio di Stagione</div><p class="product-desc">Cassette miste settimanali con ciò che la stagione offre. Raccolta il giorno della consegna.</p><span class="product-tag">🌱 Bio EU</span></div>
+    </div>
+    <div class="product-card reveal">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="">
+      <div class="product-info"><div class="product-season">Tutto l'Anno</div><div class="product-name">Miele Millefiori</div><p class="product-desc">Prodotto dalle 60 arnie della tenuta. Raccolta manuale, non pastorizzato, grezzo e aromatico.</p><span class="product-tag">🐝 Artigianale</span></div>
+    </div>
+    <div class="product-card reveal d1">
+      <img src="https://images.unsplash.com/photo-1548848221-0c2e497ed557?w=600&q=80" alt="">
+      <div class="product-info"><div class="product-season">Raccolta Estiva</div><div class="product-name">Pomodori San Marzano</div><p class="product-desc">Varietà tradizionale, coltivazione in pieno campo su tutori, pelati e conserve artigianali.</p><span class="product-tag">🍅 Tradizione</span></div>
+    </div>
+    <div class="product-card reveal d2">
+      <img src="https://images.unsplash.com/photo-1603048588665-791ca8aea617?w=600&q=80" alt="">
+      <div class="product-info"><div class="product-season">Inverno</div><div class="product-name">Farro & Legumi</div><p class="product-desc">Farro monococco, lenticchie e ceci coltivati senza fitofarmaci. Ideali per minestre tradizionali.</p><span class="product-tag">🫘 Bio</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="gallery" id="gallery">
+  <div class="gallery-title">La vita in tenuta</div>
+  <div class="gallery-grid">
+    <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800&q=75" alt="">
+    <img src="https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?w=400&q=75" alt="">
+    <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=400&q=75" alt="">
+    <img src="https://images.unsplash.com/photo-1599059813005-11265ba4b4ce?w=400&q=75" alt="">
+    <img src="https://images.unsplash.com/photo-1490818387583-1baba5e638af?w=400&q=75" alt="">
+  </div>
+</div>
+
+<div class="shop-cta">
+  <div>
+    <h2>Ordina direttamente<br>dalla nostra tenuta</h2>
+    <p>Spedizione in tutta Italia in 48h. Box settimanali e abbonamenti stagionali disponibili.</p>
+  </div>
+  <a href="#contact" class="btn-cream">Ordina Ora →</a>
+</div>
+
+<section class="contact" id="contact">
+  <span class="section-tag reveal">Contattaci</span>
+  <h2 class="section-title reveal">Vieni a <em>trovarci</em></h2>
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <h3>Tenuta Valverde</h3>
+      <div class="contact-item"><span class="ci-icon">📍</span><div class="ci-text"><strong>Indirizzo</strong><p>Via della Valverde 42, Greve in Chianti (FI)<br>Visite guidate su prenotazione</p></div></div>
+      <div class="contact-item"><span class="ci-icon">📞</span><div class="ci-text"><strong>Telefono</strong><p>+39 055 123 4567</p></div></div>
+      <div class="contact-item"><span class="ci-icon">🕐</span><div class="ci-text"><strong>Orari spaccio</strong><p>Mar–Sab: 9:00–13:00 / 15:00–19:00<br>Dom: 10:00–13:00</p></div></div>
+      <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=600&q=80" alt="" style="width:100%;border-radius:8px;margin-top:1.5rem;object-fit:cover;height:200px">
+    </div>
+    <div class="reveal d1">
+      <div class="cf">
+        <div><label>Nome</label><input type="text" placeholder="Mario Rossi"></div>
+        <div><label>Email</label><input type="email" placeholder="mario@email.it"></div>
+        <div><label>Interesse</label><select><option>Acquisto prodotti</option><option>Visita guidata</option><option>Abbonamento box</option><option>Forniture Horeca</option></select></div>
+        <div><label>Messaggio</label><textarea placeholder="Come possiamo aiutarti?"></textarea></div>
+        <button class="btn-green" style="width:100%;padding:.9rem;font-size:.9rem;border:none;cursor:pointer">Invia Messaggio</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div><div class="footer-logo">Tenuta Valverde</div><p>Agricoltura biologica in Toscana dal 1952. Prodotti genuini, territorio rispettato, sapori autentici.</p></div>
+    <div class="footer-col"><h4>Prodotti</h4><ul><li><a href="#">Olio EVO</a></li><li><a href="#">Vini</a></li><li><a href="#">Verdure Bio</a></li><li><a href="#">Miele</a></li></ul></div>
+    <div class="footer-col"><h4>Tenuta</h4><ul><li><a href="#">Chi siamo</a></li><li><a href="#">Agriturismo</a></li><li><a href="#">Visite guidate</a></li><li><a href="#">Contatti</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2025 Tenuta Valverde – P.IVA 02345678901</p><p>Prodotto biologico certificato IT-BIO-006</p></div>
+</footer>
+<script>
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible')}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'})}}));
+</script>
+</body></html>
